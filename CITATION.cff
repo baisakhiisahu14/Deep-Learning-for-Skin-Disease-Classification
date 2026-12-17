@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this project if you use or refer to this work."
+title: "Deep Learning for Skin Disease Classification"
+authors:
+  - family-names: Sahu
+    given-names: Baisakhi
+type: software
+year: 2026
+repository-code: "https://github.com/baisakhiisahu14/Deep-Learning-for-Skin-Disease-Classification"
