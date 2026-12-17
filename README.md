@@ -45,4 +45,14 @@ Baisakhi Sahu
 
 B.Tech Bioinformatics  
 Jaypee University of Information Technology
+
+## License and Copyright
+
+© 2026 Baisakhi Sahu. All rights reserved.
+
+This repository is publicly available for viewing and academic reference. No permission is granted to reproduce, redistribute, modify, or commercially use the original code or documentation without prior written permission from the author.
+
+Third-party datasets, libraries, pretrained models, and other resources remain subject to their respective licenses and terms of use.
+
+
  
