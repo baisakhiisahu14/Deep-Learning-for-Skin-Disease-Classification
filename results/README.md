@@ -59,47 +59,6 @@ Validation images were not augmented.
 | Macro Average | 0.84 | 0.76 | 0.78 | 1383 |
 | Weighted Average | 0.86 | 0.85 | 0.85 | 1383 |
 
-6. Training Progress
 
-The model was trained in two phases:
 
-1. Initial training with the pretrained EfficientNetB0 backbone frozen.
-2. Fine-tuning with the final 80 backbone layers made trainable, while Batch Normalization layers remained frozen.
 
-Validation accuracy improved from 83.08% after initial training to 85.39% after fine-tuning.
-
-7. Model Evaluation and Explainability
-
-The following evaluation techniques were implemented:
-
-- Training and validation accuracy curves
-- Training and validation loss curves
-- Classification report
-- Confusion matrix
-- Multiclass ROC curve and AUC calculation
-- Grad-CAM visual explanations
-- Single-image prediction
-
-Grad-CAM was used to visualize image regions contributing to the model's predictions.
-
-8. Key Observations
-
-- The model achieved 85.39% validation accuracy.
-- Skin Cancer (ISIC) achieved the highest class-wise F1-score of 0.98.
-- Eczema achieved high precision but comparatively lower recall.
-- Seborrheic Dermatitis requires further improvement.
-- Data augmentation was used to improve training diversity and support model generalization.
-
-9. Future Improvements
-
-- Improve classification of underrepresented classes.
-- Explore class balancing techniques.
-- Experiment with additional pretrained architectures.
-- Optimize hyperparameters.
-- Evaluate performance on an independent external dataset.
-
-10. Disclaimer
-
-This project is an academic machine learning implementation.
-It is intended for educational and research purposes only
-and is not a clinically validated diagnostic system.
