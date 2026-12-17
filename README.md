@@ -10,17 +10,6 @@ This project explores automated skin disease classification using deep learning 
 - Visualize model predictions using Grad-CAM.
 - Analyse classification performance using ROC curves and AUC.
 
-## Technologies Used
-- Python
-- TensorFlow / Keras
-- EfficientNetB0
-- OpenCV
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Google Colab
-
 ## Model Architecture
 EfficientNetB0 is used as the feature extraction backbone, followed by:
 - Global Average Pooling
