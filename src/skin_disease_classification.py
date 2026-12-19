@@ -1,20 +1,5 @@
-
-# ============================================================
-# SKIN DISEASE CLASSIFICATION USING EFFICIENTNETB0
-# ============================================================
-
-
-# =========================
-# 1. MOUNT GOOGLE DRIVE
-# =========================
-
 from google.colab import drive
 drive.mount('/content/drive')
-
-
-# =========================
-# 2. IMPORT LIBRARIES
-# =========================
 
 import os
 import random
@@ -59,11 +44,6 @@ from sklearn.metrics import (
 
 from sklearn.preprocessing import label_binarize
 
-
-# =========================
-# 3. CONFIGURATION
-# =========================
-
 dataset_path = "/content/drive/MyDrive/MINOR/MINOR/DATASET"
 
 IMG_SIZE = 260
@@ -84,11 +64,6 @@ if not os.path.isdir(dataset_path):
 print("TensorFlow version:", tf.__version__)
 print("GPU available:", tf.config.list_physical_devices('GPU'))
 
-
-# =========================
-# 4. DATA PREPROCESSING
-# =========================
-
 train_datagen = ImageDataGenerator(
     preprocessing_function=preprocess_input,
     rotation_range=25,
@@ -103,11 +78,6 @@ val_datagen = ImageDataGenerator(
     validation_split=0.2
 )
 
-
-# =========================
-# 5. TRAINING GENERATOR
-# =========================
-
 train_generator = train_datagen.flow_from_directory(
     dataset_path,
     target_size=(IMG_SIZE, IMG_SIZE),
@@ -117,11 +87,6 @@ train_generator = train_datagen.flow_from_directory(
     shuffle=True,
     seed=SEED
 )
-
-
-# =========================
-# 6. VALIDATION GENERATOR
-# =========================
 
 val_generator = val_datagen.flow_from_directory(
     dataset_path,
@@ -141,18 +106,11 @@ print("Number of classes:", NUM_CLASSES)
 print("Training images:", train_generator.samples)
 print("Validation images:", val_generator.samples)
 
-
-# =========================
-# 7. BUILD EFFICIENTNETB0
-# =========================
-
 base_model = EfficientNetB0(
     weights="imagenet",
     include_top=False,
     input_shape=(IMG_SIZE, IMG_SIZE, 3)
 )
-
-# Freeze pretrained layers
 
 base_model.trainable = False
 
@@ -181,21 +139,11 @@ model = Model(
 
 model.summary()
 
-
-# =========================
-# 8. COMPILE MODEL
-# =========================
-
 model.compile(
     optimizer=Adam(learning_rate=1e-4),
     loss="categorical_crossentropy",
     metrics=["accuracy"]
 )
-
-
-# =========================
-# 9. CALLBACKS
-# =========================
 
 early_stop = EarlyStopping(
     monitor="val_loss",
@@ -210,22 +158,12 @@ reduce_lr = ReduceLROnPlateau(
     min_lr=1e-7
 )
 
-
-# =========================
-# 10. INITIAL MODEL TRAINING
-# =========================
-
 history = model.fit(
     train_generator,
     validation_data=val_generator,
     epochs=EPOCHS,
     callbacks=[early_stop, reduce_lr]
 )
-
-
-# =========================
-# 11. FINE-TUNING
-# =========================
 
 base_model.trainable = True
 
@@ -254,11 +192,6 @@ history_fine = model.fit(
     callbacks=[early_stop, reduce_lr]
 )
 
-
-# =========================
-# 12. SAVE TRAINED MODEL
-# =========================
-
 model.save_weights(
     "/content/model_weights.weights.h5"
 )
@@ -268,11 +201,6 @@ model.save(
 )
 
 print("Model and weights saved successfully.")
-
-
-# =========================
-# 13. TRAINING ACCURACY
-# =========================
 
 train_accuracy = (
     history.history["accuracy"]
@@ -297,11 +225,6 @@ plt.legend()
 plt.grid()
 plt.show()
 
-
-# =========================
-# 14. TRAINING LOSS
-# =========================
-
 train_loss = (
     history.history["loss"]
     + history_fine.history["loss"]
@@ -325,11 +248,6 @@ plt.legend()
 plt.grid()
 plt.show()
 
-
-# =========================
-# 15. MODEL PREDICTION
-# =========================
-
 val_generator.reset()
 
 predictions = model.predict(val_generator)
@@ -339,11 +257,6 @@ y_pred = np.argmax(predictions, axis=1)
 y_true = val_generator.classes
 
 print("Predictions generated successfully.")
-
-
-# =========================
-# 16. PERFORMANCE METRICS
-# =========================
 
 accuracy = accuracy_score(y_true, y_pred)
 
@@ -375,11 +288,6 @@ print("Precision:", round(precision, 4))
 print("Recall:", round(recall, 4))
 print("F1 Score:", round(f1, 4))
 
-
-# =========================
-# 17. CLASSIFICATION REPORT
-# =========================
-
 print("\nCLASSIFICATION REPORT\n")
 
 print(
@@ -391,11 +299,6 @@ print(
         zero_division=0
     )
 )
-
-
-# =========================
-# 18. CONFUSION MATRIX
-# =========================
 
 cm = confusion_matrix(
     y_true,
@@ -423,11 +326,6 @@ plt.yticks(rotation=0)
 
 plt.tight_layout()
 plt.show()
-
-
-# =========================
-# 19. ROC CURVE AND AUC
-# =========================
 
 y_true_bin = label_binarize(
     y_true,
@@ -472,11 +370,6 @@ plt.title("Multi-Class ROC Curve - EfficientNetB0")
 plt.legend(loc="lower right")
 plt.grid()
 plt.show()
-
-
-# =========================
-# 20. GRAD-CAM IMPLEMENTATION
-# =========================
 
 last_conv_layer_name = "top_conv"
 
@@ -530,11 +423,6 @@ def make_gradcam_heatmap(
     )
 
     return heatmap.numpy()
-
-
-# =========================
-# 21. DISPLAY GRAD-CAM
-# =========================
 
 def show_gradcam(img_path):
 
@@ -625,11 +513,6 @@ def show_gradcam(img_path):
     plt.tight_layout()
     plt.show()
 
-
-# =========================
-# 22. GRAD-CAM ON 10 IMAGES
-# =========================
-
 sample_count = min(
     10,
     len(val_generator.filepaths)
@@ -645,11 +528,6 @@ for img_path in sample_images:
     print("\nImage:", os.path.basename(img_path))
 
     show_gradcam(img_path)
-
-
-# =========================
-# 23. TEST A SINGLE IMAGE
-# =========================
 
 def predict_skin_disease(image_path):
 
@@ -684,15 +562,6 @@ def predict_skin_disease(image_path):
         print(
             f"{name}: {prediction[0][i] * 100:.2f}%"
         )
-
-
-# Example:
-# predict_skin_disease("/content/test.jpg")
-
-
-# =========================
-# 24. SAVE RESULTS
-# =========================
 
 results = pd.DataFrame({
     "Metric": [
